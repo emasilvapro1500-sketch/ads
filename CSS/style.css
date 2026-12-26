@@ -845,10 +845,238 @@ p {
     top: 0;
     left: 0;
     width: 100%;
-    height: 100vh;
+    height: 0;
     overflow-x: hidden;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    background-color: #00000068;
+    background-color: #000000a3;
+    backdrop-filter: blur(8px) brightness(150%) contrast(150%);
+    padding: 10px;
+    opacity: 0;
+    transition: .3s ease;
+}
+
+.modalOn {
+    opacity: 1;
+    height: 100vh;
+}
+
+.opcoes {
+    background-color: #ffffff;
+    padding: 100px 0 50px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.left {
+    display: flex;
+    flex-direction: column;
+    width: 20%;
+}
+
+.btn {
+    border: none;
+    width: 100%;
+    padding: 10px;
+    background-color: #ffffff;
+    color: var(--azul2);
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.btn:hover {
+    background-color: var(--azul2);
+    color: #ffffff;
+}
+
+.btn:focus {
+    background-color: var(--azul2);
+    color: #ffffff;
+}
+
+.right {
+    width: 80%;
+    height: 400px;
+    background: var(--azul2);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.area {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-style: preserve-3d;
+    perspective: 800px;
+}
+
+.box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    transform-style: preserve-3d;
+    transform: rotateX(-5deg) rotateY(0);
+    animation: rotate 50s infinite linear;
+}
+
+@keyframes rotate {
+    to {
+        transform: rotateX(-5deg) rotateY(360deg);
+    }
+}
+
+.face {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: absolute;
+    transform-style: preserve-3d;
+    width: 150px;
+    height: 100px;
+    background-color: red;
+    transform: 
+        rotateY(
+            calc(
+                (360 / var(--quant))
+                *
+                (var(--i) - 1)
+                *
+                1deg
+            )
+        )
+        translateZ(
+            300px
+        );
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+    transition: .3s ease;
+}
+
+.face:hover {
+    transform: 
+        rotateY(
+            calc(
+                (360 / var(--quant))
+                *
+                (var(--i) - 1)
+                *
+                1deg
+            )
+        )
+        translateZ(
+            340px
+        );
+}
+
+.titleArea {
+    font-size: 40px;
+    z-index: 9;
+    color: var(--amarelo);
+    position: absolute;
+    top: 20px;
+}
+
+.selected {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999999;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    height: 100%;
+    background-color: #0000009d;
+    backdrop-filter: blur(8px) brightness(150%) contrast(150%);
+    transition: .2s ease;
+}
+
+.selected img {
+    height: 50%;
+    width: fit-content;
+}
+
+.selectedOn {
+    top: 0;
+}
+
+.imgSlide {
+    height: fit-content;
+    width: 100%;
+}
+
+.imgSlide2 {
+    height: 100%;
+    width: fit-content;
+}
+
+@media(max-width: 850px) {
+    .opcoes {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .left {
+        max-width: 100%;
+        justify-content: center;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .right {
+        width: 100%;
+    }
+
+    .btn {
+        border-top: 1px solid var(--azul2);
+    }
+}
+
+@media(max-width: 600px) {
+    .face {
+        width: 100px;
+        height: 75px;
+        transform: 
+        rotateY(
+            calc(
+                (360 / var(--quant))
+                *
+                (var(--i) - 1)
+                *
+                1deg
+            )
+        )
+        translateZ(
+            180px
+        );
+    }
+
+    .face:hover {
+        transform: 
+        rotateY(
+            calc(
+                (360 / var(--quant))
+                *
+                (var(--i) - 1)
+                *
+                1deg
+            )
+        )
+        translateZ(
+            200px
+        );
+    }
+}
+
+.btnOn {
+    background-color: var(--azul2);
+    color: #ffffff;
 }
