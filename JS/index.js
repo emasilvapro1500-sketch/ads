@@ -31,12 +31,7 @@ elements2.forEach((el) => {
 const faces = document.querySelectorAll(".face")
 const selected = document.querySelector(".selected")
 let i = 1
-let c = 1
 faces.forEach((face) => {
-    face.innerHTML = `
-    <img class="imgSlide" src="IMG/CARROSSEL/${c}.jpg" alt="Imagem">
-    `
-    c++
     if(face.querySelector("img").width > face.querySelector("img").height) {
         face.querySelector("img").classList.add("imgSlide2")
     }

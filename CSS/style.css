@@ -863,7 +863,6 @@ p {
 }
 
 .opcoes {
-    background-color: #ffffff;
     padding: 100px 0 50px 0;
     display: flex;
     justify-content: space-between;
@@ -896,9 +895,8 @@ p {
 }
 
 .right {
-    width: 80%;
-    height: 400px;
-    background: var(--azul2);
+    width: 100%;
+    height: 500px;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -912,7 +910,7 @@ p {
     justify-content: center;
     align-items: center;
     transform-style: preserve-3d;
-    perspective: 800px;
+    perspective: 100px;
 }
 
 .box {
@@ -922,7 +920,7 @@ p {
     position: absolute;
     transform-style: preserve-3d;
     transform: rotateX(-5deg) rotateY(0);
-    animation: rotate 50s infinite linear;
+    animation: rotate 30s infinite linear;
 }
 
 @keyframes rotate {
@@ -938,10 +936,12 @@ p {
     overflow: hidden;
     position: absolute;
     transform-style: preserve-3d;
-    width: 150px;
-    height: 100px;
-    background-color: red;
-    transform: 
+    width: 180px;
+    height: 120px;
+    aspect-ratio: 1/1;
+    background-color: #ffffffdd;
+    backdrop-filter: blur(10px);
+    transform:
         rotateY(
             calc(
                 (360 / var(--quant))
@@ -952,9 +952,9 @@ p {
             )
         )
         translateZ(
-            300px
+            200px
         );
-    border: 2px solid #ffffff;
+    border: 1px solid #ffffff;
     border-radius: 10px;
     transition: .3s ease;
 }
@@ -971,8 +971,12 @@ p {
             )
         )
         translateZ(
-            340px
+            220px
         );
+}
+
+.face img {
+    transform: scaleX(-1);
 }
 
 .titleArea {
@@ -993,14 +997,16 @@ p {
     top: 100%;
     width: 100%;
     height: 100%;
-    background-color: #0000009d;
-    backdrop-filter: blur(8px) brightness(150%) contrast(150%);
-    transition: .2s ease;
+    /* background-color: #0000005b;
+    backdrop-filter: blur(10px) brightness(150%) contrast(150%); */
+    transition: 1s ease;
 }
 
 .selected img {
     height: 50%;
     width: fit-content;
+    border-radius: 10px;
+    background-color: #ffffff;
 }
 
 .selectedOn {
@@ -1042,8 +1048,8 @@ p {
 
 @media(max-width: 600px) {
     .face {
-        width: 100px;
-        height: 75px;
+        width: 140px;
+        height: 100px;
         transform: 
         rotateY(
             calc(
