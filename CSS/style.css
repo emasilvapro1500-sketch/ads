@@ -910,7 +910,7 @@ p {
     justify-content: center;
     align-items: center;
     transform-style: preserve-3d;
-    perspective: 100px;
+    perspective: 1000px;
 }
 
 .box {
@@ -919,13 +919,13 @@ p {
     align-items: center;
     position: absolute;
     transform-style: preserve-3d;
-    transform: rotateX(-5deg) rotateY(0);
+    transform: rotateX(-15deg) rotateY(0);
     animation: rotate 30s infinite linear;
 }
 
 @keyframes rotate {
     to {
-        transform: rotateX(-5deg) rotateY(360deg);
+        transform: rotateX(-15deg) rotateY(360deg);
     }
 }
 
@@ -936,10 +936,11 @@ p {
     overflow: hidden;
     position: absolute;
     transform-style: preserve-3d;
-    width: 180px;
-    height: 120px;
+    width: 200px;
+    height: 130px;
     aspect-ratio: 1/1;
     background-color: #ffffffdd;
+    cursor: pointer;
     backdrop-filter: blur(10px);
     transform:
         rotateY(
@@ -952,7 +953,7 @@ p {
             )
         )
         translateZ(
-            200px
+            240px
         );
     border: 1px solid #ffffff;
     border-radius: 10px;
@@ -971,12 +972,8 @@ p {
             )
         )
         translateZ(
-            220px
+            260px
         );
-}
-
-.face img {
-    transform: scaleX(-1);
 }
 
 .titleArea {
