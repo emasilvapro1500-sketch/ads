@@ -201,7 +201,7 @@ p {
 }
 
 .hero h1 {
-    font-size: clamp(2.7rem, 5.6vw, 5rem);
+    font-size: clamp(2.7rem, 5.6vw, 3rem);
     max-width: 690px;
     font-weight: 900;
     letter-spacing: -2px;
@@ -866,6 +866,7 @@ p {
     padding: 100px 0 50px 0;
     display: flex;
     justify-content: space-between;
+    background-color: #ffffff;
 }
 
 .left {
@@ -896,37 +897,21 @@ p {
 
 .right {
     width: 100%;
-    height: 500px;
     position: relative;
     overflow: hidden;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
 }
 
 .area {
-    position: absolute;
+    width: 100%;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    transform-style: preserve-3d;
-    perspective: 1000px;
-}
-
-.box {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: absolute;
-    transform-style: preserve-3d;
-    transform: rotateX(-15deg) rotateY(0);
-    animation: rotate 30s infinite linear;
-}
-
-@keyframes rotate {
-    to {
-        transform: rotateX(-15deg) rotateY(360deg);
-    }
+    gap: 20px;
+    padding: 100px 10px;
 }
 
 .face {
@@ -934,80 +919,20 @@ p {
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    position: absolute;
     transform-style: preserve-3d;
-    width: 200px;
-    height: 130px;
-    aspect-ratio: 1/1;
+    width: 250px;
+    aspect-ratio: 2/1;
     background-color: #ffffffdd;
-    cursor: pointer;
     backdrop-filter: blur(10px);
-    transform:
-        rotateY(
-            calc(
-                (360 / var(--quant))
-                *
-                (var(--i) - 1)
-                *
-                1deg
-            )
-        )
-        translateZ(
-            240px
-        );
-    border: 1px solid #ffffff;
     border-radius: 10px;
     transition: .3s ease;
 }
 
-.face:hover {
-    transform: 
-        rotateY(
-            calc(
-                (360 / var(--quant))
-                *
-                (var(--i) - 1)
-                *
-                1deg
-            )
-        )
-        translateZ(
-            260px
-        );
-}
-
 .titleArea {
+    text-align: center;
     font-size: 40px;
     z-index: 9;
-    color: var(--amarelo);
-    position: absolute;
-    top: 20px;
-}
-
-.selected {
-    position: absolute;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 999999;
-    left: 0;
-    top: 100%;
-    width: 100%;
-    height: 100%;
-    /* background-color: #0000005b;
-    backdrop-filter: blur(10px) brightness(150%) contrast(150%); */
-    transition: 1s ease;
-}
-
-.selected img {
-    height: 50%;
-    width: fit-content;
-    border-radius: 10px;
-    background-color: #ffffff;
-}
-
-.selectedOn {
-    top: 0;
+    color: var(--azul);
 }
 
 .imgSlide {
@@ -1018,65 +943,6 @@ p {
 .imgSlide2 {
     height: 100%;
     width: fit-content;
-}
-
-@media(max-width: 850px) {
-    .opcoes {
-        flex-direction: column;
-        gap: 20px;
-        align-items: center;
-    }
-
-    .left {
-        max-width: 100%;
-        justify-content: center;
-        flex-direction: row;
-        gap: 10px;
-    }
-
-    .right {
-        width: 100%;
-    }
-
-    .btn {
-        border-top: 1px solid var(--azul2);
-    }
-}
-
-@media(max-width: 600px) {
-    .face {
-        width: 140px;
-        height: 100px;
-        transform: 
-        rotateY(
-            calc(
-                (360 / var(--quant))
-                *
-                (var(--i) - 1)
-                *
-                1deg
-            )
-        )
-        translateZ(
-            180px
-        );
-    }
-
-    .face:hover {
-        transform: 
-        rotateY(
-            calc(
-                (360 / var(--quant))
-                *
-                (var(--i) - 1)
-                *
-                1deg
-            )
-        )
-        translateZ(
-            200px
-        );
-    }
 }
 
 .btnOn {
@@ -1110,7 +976,14 @@ p {
 }
 
 .grid::-webkit-scrollbar {
-    height: 1px;
+    height: 50px;
+    padding: 10px;
+    background-color: #000a1894;
+}
+
+.grid::-webkit-scrollbar-thumb {
+    cursor: pointer;
+    background-color: #ffffff;
 }
 
 .grid:hover > :not(:hover) {
@@ -1181,4 +1054,16 @@ p {
     font-style: italic;
     font-weight: 100;
     text-shadow: 0 0 10px #000000;
+}
+
+@media(max-width: 520px) {
+    .area {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .face {
+        width: 100%;
+    }
 }
